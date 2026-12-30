@@ -30,9 +30,9 @@ final class DomainStorage
      * from time to time.
      *
      * List source:  http://data.iana.org/TLD/tlds-alpha-by-domain.txt
-     * Last updated: 2026-11-21
+     * Last updated: 2026-12-30
      *
-     * # Version 2026112000, Last Updated Fri Nov 20 07:07:01 2026 UTC
+     * # Version 2026123000, Last Updated Wed Dec 30 07:07:01 2026 UTC
      */
     private static string $rawValidTlds = 'AAA
 AARP
@@ -1294,7 +1294,6 @@ WTC
 WTF
 XBOX
 XEROX
-XIHUAN
 XIN
 XN--11B4C3D
 XN--1CK2E1B

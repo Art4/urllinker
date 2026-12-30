@@ -38,7 +38,7 @@ final class DomainStorageTest extends TestCase
 
         $tlds = DomainStorage::getValidTlds();
 
-        $this->assertCount(1436, $tlds);
+        $this->assertCount(1435, $tlds);
 
         $this->assertSame(['.aaa' => true], \array_slice($tlds, 0, 1));
     }
