@@ -141,6 +141,38 @@ final class AddressScannerTest extends TestCase
     /**
      * @param ExpectedStream $expected
      */
+    #[DataProvider('provideTextsWithUnicodeSpaces')]
+    public function testScanEndsAddressesAtUnicodeSpaces(string $text, array $expected): void
+    {
+        $this->assertTokenStream($this->createScanner()->scan($text, decodeCharacterReferences: false), $expected);
+    }
+
+    /**
+     * @return \Iterator<string, array{string, ExpectedStream}>
+     */
+    public static function provideTextsWithUnicodeSpaces(): \Iterator
+    {
+        yield 'after a path' => [
+            "e.com/voilà\u{A0}",
+            [['address', false, 'e.com/voilà', 'http://e.com/voilà', 'e.com/voilà'], ['plain', "\u{A0}"]],
+        ];
+        yield 'around a domain' => [
+            "foo\u{A0}example.com\u{202F}bar",
+            [['plain', "foo\u{A0}"], ['address', false, 'example.com', 'http://example.com', 'example.com'], ['plain', "\u{202F}bar"]],
+        ];
+        yield 'after an empty query' => [
+            "example.com?\u{A0}bar",
+            [['address', false, 'example.com', 'http://example.com', 'example.com'], ['plain', "?\u{A0}bar"]],
+        ];
+        yield 'after an email address' => [
+            "foo@example.com\u{3000}bar",
+            [['address', true, 'foo@example.com', 'foo@example.com', 'foo@example.com'], ['plain', "\u{3000}bar"]],
+        ];
+    }
+
+    /**
+     * @param ExpectedStream $expected
+     */
     #[DataProvider('provideTextsRejectedAsPlain')]
     public function testScanKeepsRejectedAddressesAsPlainText(string $text, array $expected): void
     {
