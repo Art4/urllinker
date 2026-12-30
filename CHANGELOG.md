@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 
-- Unicode spaces, such as the no-break space, now end a URL instead of becoming part of it
+- Unicode spaces, such as the no-break space, now end URLs, domains and email addresses
 
 ## [2.3.0](https://github.com/Art4/urllinker/compare/2.2.1...2.3.0) - 2026-11-21
 

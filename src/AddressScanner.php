@@ -250,7 +250,8 @@ final readonly class AddressScanner
          * - password: allow the same characters as in the username
          * - trailpunct: valid URL characters which are not part of the URL if they appear at the very end
          * - nonurl: characters that should never appear in a URL
-         * - space: the UTF-8 bytes of the Unicode spaces (\p{Zs}), the text is matched bytewise
+         * - space: the UTF-8 bytes of the Unicode spaces (\p{Zs}), the text is matched bytewise:
+         *   U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F and U+3000
          */
         $rexScheme = 'https?://';
 
