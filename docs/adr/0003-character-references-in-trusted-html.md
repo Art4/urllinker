@@ -1,8 +1,8 @@
-# Character references inside URLs in trusted HTML are linked, with a legacy opt-out
+# Character references inside URLs in trusted HTML are linked
 
 Status: accepted
 
-`linkUrlsInTrustedHtml()` split URLs at every character reference because references were treated as markup (issue #2). We fixed the default so a reference to a character that may appear in a URL (e.g. `&amp;` for `&`) is part of the URL and is linked, while a reference to a character that may not (e.g. `&lt;`, `&gt;`, `&quot;`) still flanks the URL as markup. Matched URLs are decoded before reaching the link creators, and the default link creation re-escapes them, so the output equals what `linkUrlsAndEscapeHtml()` produces for the same input. The former behavior is preserved behind the `cutUrlsAtEntities` config option as a migration aid, deprecated with a runtime notice in 2.3.0 (issue #38) and removed in a future major (issue #39).
+`linkUrlsInTrustedHtml()` split URLs at every character reference because references were treated as markup (issue #2). We fixed the default so a reference to a character that may appear in a URL (e.g. `&amp;` for `&`) is part of the URL and is linked, while a reference to a character that may not (e.g. `&lt;`, `&gt;`, `&quot;`) still flanks the URL as markup. Matched URLs are decoded before reaching the link creators, and the default link creation re-escapes them, so the output equals what `linkUrlsAndEscapeHtml()` produces for the same input. The former behavior was preserved behind the `cutUrlsAtEntities` config option as a migration aid, deprecated with a runtime notice in 2.3.0 (issue #38) and removed in 3.0.0 (issue #39).
 
 ## Considered options
 
@@ -15,4 +15,4 @@ Status: accepted
 
 - The default output of `linkUrlsInTrustedHtml()` changes for inputs with a character reference inside a URL (previously cut, now linked); all other inputs are byte-for-byte unchanged.
 - Custom `htmlLinkCreator`/`emailLinkCreator` closures in trusted HTML now receive the *decoded* URL (a bare `&` where the source had `&amp;`), the same form `linkUrlsAndEscapeHtml()` already provides.
-- `cutUrlsAtEntities = true` reproduces the pre-fix behavior exactly and is the single migration path; it is a temporary option with a tracked deprecation and removal.
+- `cutUrlsAtEntities = true` reproduced the pre-fix behavior exactly and was the single migration path until 3.0.0.

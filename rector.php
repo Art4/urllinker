@@ -28,10 +28,5 @@ return \Rector\Config\RectorConfig::configure()
         \Rector\Php82\Rector\Class_\ReadOnlyClassRector::class => [
             __DIR__ . '/src/UrlLinker.php',
         ],
-        // The test asserts through expectUserDeprecationMessage(), which Rector does not
-        // count; the attribute would make PHPUnit mark the test as risky.
-        \Rector\PHPUnit\PHPUnit60\Rector\ClassMethod\AddDoesNotPerformAssertionToNonAssertingTestRector::class => [
-            __DIR__ . '/tests/Unit/UrlLinkerTest.php',
-        ],
     ])
 ;

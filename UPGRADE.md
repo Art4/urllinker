@@ -6,6 +6,10 @@
 
 3.0 no longer supports PHP 8.2, which reached its end of life. Composer keeps installing 2.x on PHP 8.2.
 
+### The config option `cutUrlsAtEntities` is removed
+
+`linkUrlsInTrustedHtml()` no longer splits URLs at character references that stand for URL characters (for example `&amp;`). The option is ignored like any unknown option, so code that still sets it to `true` gets the default behavior without an error. Remove it.
+
 ## From 2.2 to 2.3
 
 Nothing breaks. 2.3 deprecates two things that the next major version removes.

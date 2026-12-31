@@ -24,7 +24,6 @@ namespace Art4\UrlLinker\Tests\Integration;
 use Art4\UrlLinker\UrlLinker;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Medium;
 
 #[CoversMethod(UrlLinker::class, 'findNextMarkup')]
@@ -202,24 +201,6 @@ final class UrlLinkerInTrustedHtmlTest extends UrlLinkerTestCase
             self::link('http://example.com/path', 'example.com/path') . ';',
             'A semicolon after the path stays trailing punctuation',
         ];
-    }
-
-    #[IgnoreDeprecations]
-    public function testLegacyCutUrlsAtEntitiesOptionReproducesOldBehavior(): void
-    {
-        $urlLinker = new UrlLinker(['cutUrlsAtEntities' => true]);
-
-        $cases = [
-            'http://example.com?a=b&amp;c=d' => self::link('http://example.com?a=b', 'example.com') . '&amp;c=d',
-            'http://example.com?a=b&#38;c=d' => self::link('http://example.com?a=b', 'example.com') . '&#38;c=d',
-            'http://example.com?a=b&amp;' => self::link('http://example.com?a=b', 'example.com') . '&amp;',
-            '&lt;example.com&gt;' => '&lt;' . self::link('http://example.com', 'example.com') . '&gt;',
-            'foo &amp; example.com' => 'foo &amp; ' . self::link('http://example.com', 'example.com'),
-        ];
-
-        foreach ($cases as $text => $expected) {
-            $this->assertSame($expected, $urlLinker->linkUrlsInTrustedHtml($text));
-        }
     }
 
     public function testVeryLongTagStaysUnchangedAndUrlsAfterItGetLinked(): void
