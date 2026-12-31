@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - Run the small tests without network access in CI
 - Add Infection for mutation testing, run locally with `vendor/bin/infection`
+- Fail CI when a test runs no line of the code it says it covers
 
 ### Changed
 
