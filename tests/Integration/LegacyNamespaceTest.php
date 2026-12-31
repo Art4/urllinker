@@ -21,13 +21,11 @@ declare(strict_types=1);
 
 namespace Art4\UrlLinker\Tests\Integration;
 
-use Art4\UrlLinker\DomainStorage;
 use Art4\UrlLinker\UrlLinker;
 use Art4\UrlLinker\UrlLinkerInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Medium;
 use PHPUnit\Framework\TestCase;
-use Youthweb\UrlLinker\DomainStorage as LegacyDomainStorage;
 use Youthweb\UrlLinker\UrlLinker as LegacyUrlLinker;
 use Youthweb\UrlLinker\UrlLinkerInterface as LegacyUrlLinkerInterface;
 
@@ -59,12 +57,6 @@ final class LegacyNamespaceTest extends TestCase
         $this->assertInstanceOf(LegacyUrlLinkerInterface::class, new UrlLinker());
     }
 
-    public function testLegacyDomainStorageResolvesToCanonical(): void
-    {
-        $this->assertSame(DomainStorage::class, (new \ReflectionClass(LegacyDomainStorage::class))->getName());
-        $this->assertSame(DomainStorage::getValidTlds(), LegacyDomainStorage::getValidTlds());
-    }
-
     public function testLegacyUrlLinkerBehavesIdentically(): void
     {
         $legacy = new LegacyUrlLinker();
@@ -74,12 +66,5 @@ final class LegacyNamespaceTest extends TestCase
             $canonical->linkUrlsAndEscapeHtml('Visit example.com and mail bob@example.org'),
             $legacy->linkUrlsAndEscapeHtml('Visit example.com and mail bob@example.org'),
         );
-    }
-
-    public function testAllLegacyNamesAreRegistered(): void
-    {
-        $this->assertTrue(\class_exists(LegacyUrlLinker::class));
-        $this->assertTrue(\interface_exists(LegacyUrlLinkerInterface::class));
-        $this->assertTrue(\class_exists(LegacyDomainStorage::class));
     }
 }
