@@ -42,7 +42,7 @@ final readonly class AddressScanner
      *
      * @var list<string>
      */
-    private const DEFAULT_AMBIGUOUS_TLDS = ['.zip', '.mov', '.java', '.ps', '.md', '.sh', '.py', '.rs', '.ai'];
+    private const array DEFAULT_AMBIGUOUS_TLDS = ['.zip', '.mov', '.java', '.ps', '.md', '.sh', '.py', '.rs', '.ai'];
 
     /**
      * @param array<string,bool> $validTlds An array of valid TLDs mapping each TLD to true.

@@ -30,9 +30,9 @@ final class DomainStorage
      * from time to time.
      *
      * List source:  http://data.iana.org/TLD/tlds-alpha-by-domain.txt
-     * Last updated: 2026-12-30
+     * Last updated: 2026-12-31
      *
-     * # Version 2026123000, Last Updated Wed Dec 30 07:07:01 2026 UTC
+     * # Version 2026123100, Last Updated Thu Dec 31 07:07:02 2026 UTC
      */
     private static string $rawValidTlds = 'AAA
 AARP

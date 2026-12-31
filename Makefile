@@ -1,6 +1,6 @@
 DOCKER := docker
 
-PHP_VERSION := 8.2
+PHP_VERSION := 8.3
 
 IMAGE := urllinker-php
 TAG := $(IMAGE):$(PHP_VERSION)
