@@ -23,9 +23,11 @@ namespace Art4\UrlLinker\Tests\Unit;
 
 use Art4\UrlLinker\AddressToken;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(AddressToken::class)]
+#[Small]
 final class AddressTokenTest extends TestCase
 {
     public function testExposesItsParts(): void

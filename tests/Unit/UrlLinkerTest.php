@@ -34,15 +34,18 @@ use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
+use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 use stdClass;
+use UnexpectedValueException;
 
 #[CoversClass(UrlLinker::class)]
 #[UsesClass(AddressScanner::class)]
 #[UsesClass(AddressToken::class)]
 #[UsesClass(DomainStorage::class)]
 #[UsesClass(PlainToken::class)]
+#[Small]
 final class UrlLinkerTest extends TestCase
 {
     public function testUrlLinkerImplementsUrlLinkerInterface(): void
@@ -412,5 +415,78 @@ final class UrlLinkerTest extends TestCase
                 new EmptyIterator(),
             ],
         ];
+    }
+
+    public function testTrustedHtmlKeepsTagsAndDoesNotLinkInsideAnchors(): void
+    {
+        $this->assertSame(
+            '<p><a href="/">example.com</a> <a href="http://example.org">example.org</a></p>',
+            (new UrlLinker())->linkUrlsInTrustedHtml('<p><a href="/">example.com</a> example.org</p>')
+        );
+    }
+
+    public function testTrustedHtmlTreatsReferenceToUrlCharacterAsPartOfTheUrl(): void
+    {
+        $this->assertSame(
+            '<a href="http://example.com/?a=1&amp;b=2">example.com/</a>',
+            (new UrlLinker())->linkUrlsInTrustedHtml('http://example.com/?a=1&amp;b=2')
+        );
+    }
+
+    public function testTrustedHtmlTreatsReferenceToNonUrlCharacterAsBoundary(): void
+    {
+        $this->assertSame(
+            '&lt;<a href="http://example.com">example.com</a>&gt;',
+            (new UrlLinker())->linkUrlsInTrustedHtml('&lt;example.com&gt;')
+        );
+    }
+
+    public function testTrustedHtmlWithEmailAddressObfuscatesTheAtSign(): void
+    {
+        $this->assertSame(
+            '<a href="mailto:mail&#64;example.com">mail&#64;example.com</a>',
+            (new UrlLinker())->linkUrlsInTrustedHtml('mail@example.com')
+        );
+    }
+
+    public function testTrustedHtmlThatPcreCannotParseStaysUnchanged(): void
+    {
+        $html = '<a ' . \str_repeat('b="c" ', 100) . '>example.com</a> example.net';
+        $urlLinker = new UrlLinker();
+        $backtrackLimit = (string) \ini_get('pcre.backtrack_limit');
+
+        \ini_set('pcre.backtrack_limit', '10');
+
+        try {
+            $result = $urlLinker->linkUrlsInTrustedHtml($html);
+        } finally {
+            \ini_set('pcre.backtrack_limit', $backtrackLimit);
+        }
+
+        $this->assertSame($html, $result);
+    }
+
+    /**
+     * @param 'htmlLinkCreator'|'emailLinkCreator' $option
+     */
+    #[DataProvider('provideLinkCreatorsAndAddresses')]
+    public function testLinkCreatorReturningNoStringThrows(string $option, string $address): void
+    {
+        $urlLinker = new UrlLinker([$option => static fn(): int => 1]);
+
+        $this->expectExceptionObject(new UnexpectedValueException(
+            'Return value of Closure for "' . $option . '" must return value of type "string", "integer" given.'
+        ));
+
+        $urlLinker->linkUrlsAndEscapeHtml($address);
+    }
+
+    /**
+     * @return \Iterator<string, array{string, string}>
+     */
+    public static function provideLinkCreatorsAndAddresses(): \Iterator
+    {
+        yield 'html link creator' => ['htmlLinkCreator', 'example.com'];
+        yield 'email link creator' => ['emailLinkCreator', 'mail@example.com'];
     }
 }

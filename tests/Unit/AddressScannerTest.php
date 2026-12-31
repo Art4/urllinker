@@ -30,6 +30,7 @@ use PHPMD\Rule\Design\ExcessiveClassComplexity;
 use PHPMD\Rule\Design\TooManyPublicMethods;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
 
@@ -47,6 +48,7 @@ use PHPUnit\Framework\TestCase;
 // One test class per unit: the cases of the scanner stay together, even though the class grows past the limits.
 #[SuppressWarnings(TooManyPublicMethods::class)]
 #[SuppressWarnings(ExcessiveClassComplexity::class)]
+#[Small]
 final class AddressScannerTest extends TestCase
 {
     /**
