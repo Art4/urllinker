@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 
-- Update the IANA TLD list to version `2026123000` (drop `XIHUAN`)
+- Update the IANA TLD list to version `2026123100` (drop `XIHUAN`)
 
 ### Fixed
 
