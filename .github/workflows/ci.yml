@@ -113,6 +113,8 @@ jobs:
         run: composer run rector
 
       # A small test needs no network: run them in a network namespace of their own.
+      # Creating the namespace needs root, so the first sudo calls unshare; the second
+      # one drops back to the runner user. PATH is passed on to find the PHP of setup-php.
       - name: Run small tests without network access
         if: ${{ matrix.tool == 'small-tests' }}
         run: sudo unshare --net -- sudo -u "$USER" env "PATH=$PATH" vendor/bin/phpunit --group small
