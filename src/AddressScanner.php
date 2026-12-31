@@ -250,6 +250,8 @@ final readonly class AddressScanner
          * - password: allow the same characters as in the username
          * - trailpunct: valid URL characters which are not part of the URL if they appear at the very end
          * - nonurl: characters that should never appear in a URL
+         * - space: the UTF-8 bytes of the Unicode spaces (\p{Zs}), the text is matched bytewise:
+         *   U+00A0, U+1680, U+2000 to U+200A, U+202F, U+205F and U+3000
          */
         $rexScheme = 'https?://';
 
@@ -259,6 +261,8 @@ final readonly class AddressScanner
 
         $rexTrailPunct = "[)'?.!,;:]"; // valid URL characters which are not part of the URL if they appear at the very end
         $rexNonUrl	 = "[^-_\#$+.!*%'(),;/?:@=&a-zA-Z0-9\x7f-\xff]"; // characters that should never appear in a URL
+        $rexSpace = '(?:\xC2\xA0|\xE1\x9A\x80|\xE2\x80[\x80-\x8A\xAF]|\xE2\x81\x9F|\xE3\x80\x80)';
+        $rexHostChar = "(?!{$rexSpace})[-a-zA-Z0-9\x7f-\xff]";
 
         $pcre = <<<PCRE
             #\\b
@@ -268,17 +272,17 @@ final readonly class AddressScanner
                     (?P<password>:[^]\\\\\\x00-\\x20\"(),:-<>[\\x7f-\\xff]{1,64})?
                 @)?
                 (?P<host>
-                    (?:[-a-zA-Z0-9\\x7f-\\xff]{1,63}\.)+[a-zA-Z\\x7f-\\xff][-a-zA-Z0-9\\x7f-\\xff]{1,62}|
+                    (?:(?:{$rexHostChar}){1,63}\.)+(?!{$rexSpace})[a-zA-Z\\x7f-\\xff](?:{$rexHostChar}){1,62}|
                     (?:[1-9]\d{0,2}\.|0\.){3}(?:[1-9]\d{0,2}|0)
                 )
                 (?P<hostsuffix>
                     (?P<port>:[0-9]{1,5})?
                     (?P<path>/[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]*?)?
-                    (?P<query>\?[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
-                    (?P<fragment>\#[!$-/0-9?:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
+                    (?P<query>\?(?!{$rexSpace})[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
+                    (?P<fragment>\#(?!{$rexSpace})[!$-/0-9?:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
                 )
                 (?={$rexTrailPunct}*
-                    ({$rexNonUrl}|$)
+                    ({$rexSpace}|{$rexNonUrl}|$)
                 )
             #x
             PCRE
