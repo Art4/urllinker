@@ -1,5 +1,11 @@
 # Upgrade guide
 
+## From 2.x to 3.0
+
+### PHP 8.3 is required
+
+3.0 no longer supports PHP 8.2, which reached its end of life. Composer keeps installing 2.x on PHP 8.2.
+
 ## From 2.2 to 2.3
 
 Nothing breaks. 2.3 deprecates two things that the next major version removes.
