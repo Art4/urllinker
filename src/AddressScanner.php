@@ -261,8 +261,8 @@ final readonly class AddressScanner
 
         $rexTrailPunct = "[)'?.!,;:]"; // valid URL characters which are not part of the URL if they appear at the very end
         $rexNonUrl	 = "[^-_\#$+.!*%'(),;/?:@=&a-zA-Z0-9\x7f-\xff]"; // characters that should never appear in a URL
-        $rexSpace = '(?:\xC2\xA0|\xE1\x9A\x80|\xE2\x80[\x80-\x8A\xAF]|\xE2\x81\x9F|\xE3\x80\x80)';
-        $rexHostChar = "(?!{$rexSpace})[-a-zA-Z0-9\x7f-\xff]";
+        $rexUnicodeSpace = '(?:\xC2\xA0|\xE1\x9A\x80|\xE2\x80[\x80-\x8A\xAF]|\xE2\x81\x9F|\xE3\x80\x80)';
+        $rexHostChar = "(?!{$rexUnicodeSpace})[-a-zA-Z0-9\x7f-\xff]";
 
         $pcre = <<<PCRE
             #\\b
@@ -272,17 +272,17 @@ final readonly class AddressScanner
                     (?P<password>:[^]\\\\\\x00-\\x20\"(),:-<>[\\x7f-\\xff]{1,64})?
                 @)?
                 (?P<host>
-                    (?:(?:{$rexHostChar}){1,63}\.)+(?!{$rexSpace})[a-zA-Z\\x7f-\\xff](?:{$rexHostChar}){1,62}|
+                    (?:(?:{$rexHostChar}){1,63}\.)+(?!{$rexUnicodeSpace})[a-zA-Z\\x7f-\\xff](?:{$rexHostChar}){1,62}|
                     (?:[1-9]\d{0,2}\.|0\.){3}(?:[1-9]\d{0,2}|0)
                 )
                 (?P<hostsuffix>
                     (?P<port>:[0-9]{1,5})?
                     (?P<path>/[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]*?)?
-                    (?P<query>\?(?!{$rexSpace})[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
-                    (?P<fragment>\#(?!{$rexSpace})[!$-/0-9?:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
+                    (?P<query>\?(?!{$rexUnicodeSpace})[!$-/0-9:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
+                    (?P<fragment>\#(?!{$rexUnicodeSpace})[!$-/0-9?:;=@_':;!a-zA-Z\\x7f-\\xff]+?)?
                 )
                 (?={$rexTrailPunct}*
-                    ({$rexSpace}|{$rexNonUrl}|$)
+                    ({$rexUnicodeSpace}|{$rexNonUrl}|$)
                 )
             #x
             PCRE

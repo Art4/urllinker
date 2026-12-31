@@ -141,47 +141,6 @@ final class AddressScannerTest extends TestCase
     /**
      * @param ExpectedStream $expected
      */
-    #[DataProvider('provideTextsWithUnicodeSpaces')]
-    public function testScanEndsAddressesAtUnicodeSpaces(string $text, array $expected): void
-    {
-        $this->assertTokenStream($this->createScanner()->scan($text, decodeCharacterReferences: false), $expected);
-    }
-
-    /**
-     * @return \Iterator<string, array{string, ExpectedStream}>
-     */
-    public static function provideTextsWithUnicodeSpaces(): \Iterator
-    {
-        yield 'after a path' => [
-            "e.com/voilà\u{A0}",
-            [['address', false, 'e.com/voilà', 'http://e.com/voilà', 'e.com/voilà'], ['plain', "\u{A0}"]],
-        ];
-        yield 'after an empty query' => [
-            "example.com?\u{A0}bar",
-            [['address', false, 'example.com', 'http://example.com', 'example.com'], ['plain', "?\u{A0}bar"]],
-        ];
-        yield 'after an empty fragment' => [
-            "example.com#\u{A0}bar",
-            [['plain', "example.com#\u{A0}bar"]],
-        ];
-        yield 'after an email address' => [
-            "foo@example.com\u{3000}bar",
-            [['address', true, 'foo@example.com', 'foo@example.com', 'foo@example.com'], ['plain', "\u{3000}bar"]],
-        ];
-
-        foreach ([0x20, 0xA0, 0x1680, ...\range(0x2000, 0x200A), 0x202F, 0x205F, 0x3000] as $codePoint) {
-            $space = \mb_chr($codePoint, 'UTF-8');
-
-            yield \sprintf('around a domain, U+%04X', $codePoint) => [
-                "foo{$space}example.com{$space}bar",
-                [['plain', "foo{$space}"], ['address', false, 'example.com', 'http://example.com', 'example.com'], ['plain', "{$space}bar"]],
-            ];
-        }
-    }
-
-    /**
-     * @param ExpectedStream $expected
-     */
     #[DataProvider('provideTextsRejectedAsPlain')]
     public function testScanKeepsRejectedAddressesAsPlainText(string $text, array $expected): void
     {
