@@ -230,10 +230,20 @@ final class UrlLinkerTest extends TestCase
     #[DataProvider('provideOptionsWithoutEnabledCutUrlsAtEntities')]
     public function testNotEnablingCutUrlsAtEntitiesTriggersNoDeprecationNotice(array $options): void
     {
-        // phpunit.xml fails every test that triggers a deprecation it does not expect.
-        $this->expectNotToPerformAssertions();
+        $notices = [];
+        \set_error_handler(static function (int $level, string $message) use (&$notices): bool {
+            $notices[] = [$level, $message];
 
-        new UrlLinker($options);
+            return true;
+        }, E_USER_DEPRECATED);
+
+        try {
+            new UrlLinker($options);
+        } finally {
+            \restore_error_handler();
+        }
+
+        $this->assertSame([], $notices);
     }
 
     /**
