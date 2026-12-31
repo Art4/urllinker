@@ -16,8 +16,8 @@ return (new PhpCsFixer\Config())
     ->setRules([
         '@PER-CS3x0' => true,
         '@PER-CS3x0:risky' => true,
-        '@PHP8x2Migration' => true,
-        '@PHP8x2Migration:risky' => true,
+        '@PHP8x3Migration' => true,
+        '@PHP8x3Migration:risky' => true,
         '@PHPUnit10x0Migration:risky' => true,
         'class_attributes_separation' => true,
         'declare_strict_types' => true,

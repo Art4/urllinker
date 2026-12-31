@@ -7,7 +7,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased](https://github.com/Art4/urllinker/compare/2.4.0...main)
 
-Nothing yet.
+### Removed
+
+- Drop support for PHP 8.2, which reached its end of life
 
 ## [2.4.0](https://github.com/Art4/urllinker/compare/2.3.0...2.4.0) - 2026-12-31
 

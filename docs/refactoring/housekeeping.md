@@ -18,7 +18,7 @@ Limit: 3 open Housekeeping merge requests
   one merge request for all of them, raised with `composer require --dev <package>:<version>`; PHPStan runs
   again afterwards and newly surfaced deprecation warnings are fixed in the same merge request.
 - Major upgrades: `composer outdated --direct --format=json` for the other direct packages (PHPUnit keeps its
-  range `^11.5 || ^12.5 || ^13.4`, because the PHP matrix needs different majors). Check: a package has a newer
+  range `^12.5 || ^13.4`, because the PHP matrix needs different majors). Check: a package has a newer
   major version. Cut: one merge request per package and major version, which widens the constraint
   (`^6 || ^7`).
 - IANA TLD list: fetch `https://data.iana.org/TLD/tlds-alpha-by-domain.txt` and compare its version line with the
@@ -54,5 +54,5 @@ Limit: 3 open Housekeeping merge requests
 
 ## Left out
 
-- PHPUnit stays on the range `^11.5 || ^12.5 || ^13.4`, because the PHP 8.2 to 8.7 matrix needs different majors.
+- PHPUnit stays on the range `^12.5 || ^13.4`, because the PHP 8.3 to 8.7 matrix needs different majors.
 - Dropping a PHP version needs the human's decision; it is only proposed as a ticket.
