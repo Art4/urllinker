@@ -93,7 +93,12 @@ jobs:
 
       - name: Run tests with coverage and enforce 100%
         if: ${{ matrix.tool == 'code-coverage' }}
-        run: composer run coverage-check
+        # Not "composer run coverage-check": the option needs PHPUnit 13.2, which not
+        # every PHP version of the project can install.
+        run: |
+          mkdir -p build
+          vendor/bin/phpunit --coverage-clover=build/coverage.xml --require-coverage-contribution
+          php scripts/check-coverage.php
 
       - name: Upload coverage reports to Codecov
         if: ${{ matrix.tool == 'code-coverage' }}
