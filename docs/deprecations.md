@@ -8,7 +8,7 @@ A deprecation triggers a **muted** `E_USER_DEPRECATED` notice:
 
 ```php
 @\trigger_error(
-    'The config option "cutUrlsAtEntities" is deprecated since version 2.3.0 and will be removed in version 3.0, do not set it: …',
+    'The config option "exampleOption" is deprecated since version 3.1.0 and will be removed in version 4.0, do not set it: …',
     E_USER_DEPRECATED
 );
 ```
@@ -32,7 +32,7 @@ A deprecation triggers a **muted** `E_USER_DEPRECATED` notice:
 
 ## Tests
 
-`phpunit.xml` makes PHPUnit see the muted notices (`ignoreSuppressionOfDeprecations`) and fail on every deprecation a test does not expect (`failOnDeprecation`). A deprecation is tested with PHPUnit's own means, see `tests/Unit/UrlLinkerTest.php`:
+`phpunit.xml` makes PHPUnit see the muted notices (`ignoreSuppressionOfDeprecations`) and fail on every deprecation a test does not expect (`failOnDeprecation`). A deprecation is tested with PHPUnit's own means:
 
 - **The deprecated use** triggers the notice: the test has `#[IgnoreDeprecations]` and calls `expectUserDeprecationMessage()` with the message. It fails when the notice is missing or its text differs. Without the attribute PHPUnit still reports and fails on an expected deprecation.
 - **The other uses** do not trigger it: the test just does the call, with `expectNotToPerformAssertions()`. `failOnDeprecation` fails it when a notice comes.

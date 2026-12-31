@@ -33,7 +33,6 @@ use Exception;
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
-use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\Attributes\UsesClass;
 use PHPUnit\Framework\TestCase;
@@ -205,58 +204,14 @@ final class UrlLinkerTest extends TestCase
         ]);
     }
 
-    public function testProvidingCutUrlsAtEntitiesNotAsBooleanThrowsInvalidArgumentException(): void
+    public function testRemovedCutUrlsAtEntitiesOptionIsIgnored(): void
     {
-        $this->expectExceptionObject(new InvalidArgumentException('Option "cutUrlsAtEntities" must be of type "boolean", "string" given.'));
+        $html = 'http://example.com?a=b&amp;c=d';
 
-        new UrlLinker([
-            'cutUrlsAtEntities' => 'true',
-        ]);
-    }
-
-    /**
-     * The notice is muted with "@"; phpunit.xml makes PHPUnit see it anyway.
-     */
-    #[IgnoreDeprecations]
-    public function testEnablingCutUrlsAtEntitiesTriggersDeprecationNotice(): void
-    {
-        $this->expectUserDeprecationMessage(
-            'The config option "cutUrlsAtEntities" is deprecated since version 2.3.0 and will be removed in version 3.0, do not set it: URLs are now linked across character references that stand for URL characters (e.g. "&amp;").'
+        $this->assertSame(
+            (new UrlLinker())->linkUrlsInTrustedHtml($html),
+            (new UrlLinker(['cutUrlsAtEntities' => true]))->linkUrlsInTrustedHtml($html)
         );
-
-        new UrlLinker(['cutUrlsAtEntities' => true]);
-    }
-
-    /**
-     * @param array<string,mixed> $options
-     */
-    #[DataProvider('provideOptionsWithoutEnabledCutUrlsAtEntities')]
-    public function testNotEnablingCutUrlsAtEntitiesTriggersNoDeprecationNotice(array $options): void
-    {
-        $notices = [];
-        \set_error_handler(static function (int $level, string $message) use (&$notices): bool {
-            $notices[] = [$level, $message];
-
-            return true;
-        }, E_USER_DEPRECATED);
-
-        try {
-            new UrlLinker($options);
-        } finally {
-            \restore_error_handler();
-        }
-
-        $this->assertSame([], $notices);
-    }
-
-    /**
-     * @return \Iterator<string, array{array<string,mixed>}>
-     */
-    public static function provideOptionsWithoutEnabledCutUrlsAtEntities(): \Iterator
-    {
-        yield 'no options' => [[]];
-        yield 'option missing' => [['allowFtpAddresses' => true]];
-        yield 'option false' => [['cutUrlsAtEntities' => false]];
     }
 
     public function testProvidingSkipAmbiguousTldsNotAsBooleanThrowsInvalidArgumentException(): void
