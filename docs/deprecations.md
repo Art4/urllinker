@@ -36,7 +36,7 @@ A deprecation triggers a **muted** `E_USER_DEPRECATED` notice:
 
 - **The deprecated use** triggers the notice: the test has `#[IgnoreDeprecations]` and calls `expectUserDeprecationMessage()` with the message. It fails when the notice is missing or its text differs. Without the attribute PHPUnit still reports and fails on an expected deprecation.
 - **The other uses** do not trigger it: the test just does the call, with `expectNotToPerformAssertions()`. `failOnDeprecation` fails it when a notice comes.
-- **A test that runs the deprecated use for another purpose** has `#[IgnoreDeprecations]` only, like the test of the legacy behavior.
+- **A test that runs the deprecated use for another purpose** has `#[IgnoreDeprecations]` only.
 
 PHPUnit does not check that the notice came exactly once.
 

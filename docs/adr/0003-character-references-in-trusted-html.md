@@ -2,7 +2,7 @@
 
 Status: accepted
 
-`linkUrlsInTrustedHtml()` split URLs at every character reference because references were treated as markup (issue #2). We fixed the default so a reference to a character that may appear in a URL (e.g. `&amp;` for `&`) is part of the URL and is linked, while a reference to a character that may not (e.g. `&lt;`, `&gt;`, `&quot;`) still flanks the URL as markup. Matched URLs are decoded before reaching the link creators, and the default link creation re-escapes them, so the output equals what `linkUrlsAndEscapeHtml()` produces for the same input. The former behavior is preserved behind the `cutUrlsAtEntities` config option as a migration aid, deprecated with a runtime notice in 2.3.0 (issue #38) and removed in 3.0.0 (issue #39).
+`linkUrlsInTrustedHtml()` split URLs at every character reference because references were treated as markup (issue #2). We fixed the default so a reference to a character that may appear in a URL (e.g. `&amp;` for `&`) is part of the URL and is linked, while a reference to a character that may not (e.g. `&lt;`, `&gt;`, `&quot;`) still flanks the URL as markup. Matched URLs are decoded before reaching the link creators, and the default link creation re-escapes them, so the output equals what `linkUrlsAndEscapeHtml()` produces for the same input. The former behavior was preserved behind the `cutUrlsAtEntities` config option as a migration aid, deprecated with a runtime notice in 2.3.0 (issue #38) and removed in 3.0.0 (issue #39).
 
 ## Considered options
 
