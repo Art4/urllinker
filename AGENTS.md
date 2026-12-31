@@ -18,7 +18,7 @@ Single-context: `CONTEXT.md` + `docs/adr/` at the repo root. See `docs/agents/do
 
 ### Releasing
 
-Releases are developer-initiated, never agent-launched. Prepare up to the PR and stop there. See `docs/agents/releasing.md`.
+Releases are developer-initiated, never agent-launched. Prepare the PR and leave the merge to the developer; after the merge you may tag and publish the GitHub Release. See `docs/agents/releasing.md`.
 
 ### Housekeeping
 
