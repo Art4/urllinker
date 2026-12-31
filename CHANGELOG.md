@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Added
 
 - Run the small tests without network access in CI
+- Add Infection for mutation testing, run locally with `vendor/bin/infection`
 
 ### Changed
 

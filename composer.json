@@ -20,6 +20,7 @@
 	},
 	"require-dev": {
 		"friendsofphp/php-cs-fixer": "3.95.33",
+		"infection/infection": "0.32.6 || 0.35.16",
 		"phpmd/phpmd": "3.0.0",
 		"phpstan/extension-installer": "1.4.4",
 		"phpstan/phpstan": "2.4.1",
@@ -45,7 +46,8 @@
 	"config": {
 		"sort-packages": true,
 		"allow-plugins": {
-			"phpstan/extension-installer": true
+			"phpstan/extension-installer": true,
+			"infection/extension-installer": true
 		}
 	},
 	"scripts": {
