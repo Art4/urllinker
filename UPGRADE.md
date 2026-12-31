@@ -8,7 +8,7 @@
 
 ### `validTlds` and `ambiguousTlds` must map each TLD to a boolean
 
-Anything else throws an `InvalidArgumentException`. Before 3.0 the value of an entry was ignored, so `['.com' => 1]` worked, and a list was accepted but did not work.
+Anything else throws an `InvalidArgumentException`, also an object such as an `ArrayObject` or the result of `json_decode()`, which 2.x turned into an array. Before 3.0 the value of an entry was ignored, so `['.com' => 1]` worked, and a list was accepted but did not work.
 
 | Before | After |
 |---|---|
@@ -16,6 +16,8 @@ Anything else throws an `InvalidArgumentException`. Before 3.0 the value of an e
 | `['.com', '.org']` | `['.com' => true, '.org' => true]` |
 
 To turn a list into a map: `array_fill_keys($tlds, true)`.
+
+A TLD with `false` still counts as listed, as before. To leave a TLD out, remove its entry.
 
 ### The options have exact types
 
