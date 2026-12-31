@@ -17,3 +17,7 @@ PHPUnit runs with `requireCoverageMetadata` and `beStrictAboutCoverageMetadata`:
 ## Sizes
 
 Every test has a size: `#[Small]` uses no database, network, filesystem or `sleep`, `#[Medium]` stays on one machine, `#[Large]` is anything beyond. CI runs the small tests without network access, and they cover every class on their own.
+
+## Order
+
+PHPUnit runs the tests in a random order. A failed run prints its seed; `vendor/bin/phpunit --random-order-seed <seed>` (from PHPUnit 13.5 `--random-seed <seed>`) runs the same order again.
