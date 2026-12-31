@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased](https://github.com/Art4/urllinker/compare/2.3.0...main)
 
+### Added
+
+- Run the small tests without network access in CI
+
 ### Changed
 
 - Update the IANA TLD list to version `2026123000` (drop `XIHUAN`)

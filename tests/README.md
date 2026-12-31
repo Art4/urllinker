@@ -13,3 +13,7 @@ PHPUnit runs with `requireCoverageMetadata` and `beStrictAboutCoverageMetadata`:
 
 - A unit test has exactly one `#[CoversClass]` and lists every other class it runs as `#[UsesClass]`.
 - An integration test is `#[Medium]`. It runs real collaborators, so PHPUnit does not ask it to name everything it runs; it keeps its `#[CoversClass]` or `#[CoversMethod]`.
+
+## Sizes
+
+Every test has a size: `#[Small]` uses no database, network, filesystem or `sleep`, `#[Medium]` stays on one machine, `#[Large]` is anything beyond. CI runs the small tests without network access, and they cover every class on their own.
