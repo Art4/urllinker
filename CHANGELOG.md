@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased](https://github.com/Art4/urllinker/compare/2.4.0...main)
 
+### Changed
+
+- **BREAKING** `validTlds` and `ambiguousTlds` throw an `InvalidArgumentException` unless they map each TLD to a boolean
+- The constructor's PHPDoc gives each config option its exact type
+
 ### Removed
 
 - Drop support for PHP 8.2, which reached its end of life

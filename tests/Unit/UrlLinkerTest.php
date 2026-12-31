@@ -73,6 +73,7 @@ final class UrlLinkerTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessageMatches('/^Option "htmlLinkCreator" must be of type "Closure", "/');
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'htmlLinkCreator' => $wrongCreator,
         ]);
@@ -97,6 +98,7 @@ final class UrlLinkerTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessageMatches('/^Option "emailLinkCreator" must be of type "Closure", "/');
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'emailLinkCreator' => $wrongCreator,
         ]);
@@ -154,6 +156,7 @@ final class UrlLinkerTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Option "allowFtpAddresses" must be of type "boolean", "string" given.'));
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'allowFtpAddresses' => 'true',
         ]);
@@ -199,6 +202,7 @@ final class UrlLinkerTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Option "allowUpperCaseUrlSchemes" must be of type "boolean", "string" given.'));
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'allowUpperCaseUrlSchemes' => 'true',
         ]);
@@ -218,6 +222,7 @@ final class UrlLinkerTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Option "skipAmbiguousTlds" must be of type "boolean", "string" given.'));
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'skipAmbiguousTlds' => 'true',
         ]);
@@ -240,6 +245,7 @@ final class UrlLinkerTest extends TestCase
     {
         $this->expectExceptionObject(new InvalidArgumentException('Option "allowFtpAddresses" must be of type "boolean", "string" given.'));
 
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         new UrlLinker([
             'skipAmbiguousTlds' => 'true',
             'allowFtpAddresses' => 'true',
@@ -259,16 +265,31 @@ final class UrlLinkerTest extends TestCase
         );
     }
 
-    public function testValidTldsAcceptsNonBooleanFlags(): void
+    #[DataProvider('provideInvalidTldMaps')]
+    public function testProvidingTldsNotAsMapOfTldToBooleanThrowsInvalidArgumentException(string $option, mixed $value): void
     {
-        $urlLinker = new UrlLinker([
-            'validTlds' => ['.com' => 1],
-        ]);
+        $this->expectExceptionObject(new InvalidArgumentException(\sprintf(
+            'Option "%s" must map each TLD to a boolean, like [\'.com\' => true].',
+            $option
+        )));
 
-        $this->assertSame(
-            '<a href="http://example.com">example.com</a>',
-            $urlLinker->linkUrlsAndEscapeHtml('example.com')
-        );
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
+        new UrlLinker([$option => $value]);
+    }
+
+    /**
+     * @return \Iterator<string, array{string, mixed}>
+     */
+    public static function provideInvalidTldMaps(): \Iterator
+    {
+        foreach (['validTlds', 'ambiguousTlds'] as $option) {
+            yield $option . ' as a list' => [$option, ['.com', '.org']];
+            yield $option . ' with an integer flag' => [$option, ['.com' => 1]];
+            yield $option . ' with one wrong entry' => [$option, ['.com' => true, '.org' => 'yes']];
+            yield $option . ' without a TLD as key' => [$option, [true]];
+            yield $option . ' as a string' => [$option, '.com'];
+            yield $option . ' as null' => [$option, null];
+        }
     }
 
     /**
@@ -427,6 +448,7 @@ final class UrlLinkerTest extends TestCase
     #[DataProvider('provideLinkCreatorsAndAddresses')]
     public function testLinkCreatorReturningNoStringThrows(string $option, string $address): void
     {
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         $urlLinker = new UrlLinker([$option => static fn(): int => 1]);
 
         $this->expectExceptionObject(new UnexpectedValueException(

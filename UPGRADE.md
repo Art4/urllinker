@@ -6,6 +6,21 @@
 
 3.0 no longer supports PHP 8.2, which reached its end of life. Composer keeps installing 2.x on PHP 8.2.
 
+### `validTlds` and `ambiguousTlds` must map each TLD to a boolean
+
+Anything else throws an `InvalidArgumentException`. Before 3.0 the value of an entry was ignored, so `['.com' => 1]` worked, and a list was accepted but did not work.
+
+| Before | After |
+|---|---|
+| `['.com' => 1]` | `['.com' => true]` |
+| `['.com', '.org']` | `['.com' => true, '.org' => true]` |
+
+To turn a list into a map: `array_fill_keys($tlds, true)`.
+
+### The options have exact types
+
+The PHPDoc of the constructor now describes each option. Static analysis reports a wrong value, and may report a configuration array that is only typed as `array<string,mixed>`. Unknown options stay allowed.
+
 ### The config option `cutUrlsAtEntities` is removed
 
 `linkUrlsInTrustedHtml()` no longer splits URLs at character references that stand for URL characters (for example `&amp;`). The option is ignored like any unknown option, so code that still sets it to `true` gets the default behavior without an error. Remove it.
