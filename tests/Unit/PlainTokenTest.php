@@ -23,9 +23,11 @@ namespace Art4\UrlLinker\Tests\Unit;
 
 use Art4\UrlLinker\PlainToken;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Small;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(PlainToken::class)]
+#[Small]
 final class PlainTokenTest extends TestCase
 {
     public function testExposesItsText(): void
