@@ -64,6 +64,7 @@ final class UrlLinkerTest extends \PHPUnit\Framework\TestCase
 
     public function testThrowingUnexpectedValueExceptionIfCustomHtmlLinkCreatorDoesNotReturnString(): void
     {
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         $urlLinker = new UrlLinker([
             // wrong htmlLinkCreator
             'htmlLinkCreator' => fn(): null => null,
@@ -125,6 +126,7 @@ final class UrlLinkerTest extends \PHPUnit\Framework\TestCase
 
     public function testThrowingUnexpectedValueExceptionIfCustomEmailLinkCreatorDoesNotReturnString(): void
     {
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
         $urlLinker = new UrlLinker([
             // wrong emailLinkCreator
             'emailLinkCreator' => fn(): null => null,

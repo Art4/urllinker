@@ -42,7 +42,18 @@ final class UrlLinker implements UrlLinkerInterface
     /**
      * Set the configuration
      *
-     * @param array<string,mixed> $options Configuation array
+     * Unknown options are ignored.
+     *
+     * @param array{
+     *     allowFtpAddresses?: bool,
+     *     allowUpperCaseUrlSchemes?: bool,
+     *     htmlLinkCreator?: Closure(string, string): string,
+     *     emailLinkCreator?: Closure(string, string): string,
+     *     validTlds?: array<string,bool>,
+     *     skipAmbiguousTlds?: bool,
+     *     ambiguousTlds?: array<string,bool>,
+     *     ...
+     * } $options Configuration array
      */
     public function __construct(array $options = [])
     {
@@ -119,12 +130,25 @@ final class UrlLinker implements UrlLinkerInterface
      */
     private function tldListOption(array $options, string $name, Closure $default): array
     {
-        $value = \array_key_exists($name, $options) ? (array) $options[$name] : $default();
+        if (! \array_key_exists($name, $options)) {
+            return $default();
+        }
+
+        $value = $options[$name];
+        $message = \sprintf('Option "%s" must map each TLD to a boolean, like [\'.com\' => true].', $name);
+
+        if (! \is_array($value)) {
+            throw new InvalidArgumentException($message);
+        }
 
         $tlds = [];
 
         foreach ($value as $tld => $flag) {
-            $tlds[(string) $tld] = (bool) $flag;
+            if (! \is_string($tld) || ! \is_bool($flag)) {
+                throw new InvalidArgumentException($message);
+            }
+
+            $tlds[$tld] = $flag;
         }
 
         return $tlds;
