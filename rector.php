@@ -14,8 +14,6 @@ return \Rector\Config\RectorConfig::configure()
         codeQuality: true,
         codingStyle: true,
         typeDeclarations: true,
-        earlyReturn: true,
-        instanceOf: true,
         phpunitCodeQuality: true,
         phpunitNarrowAsserts: true,
     )
