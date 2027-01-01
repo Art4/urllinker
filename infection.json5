@@ -5,9 +5,5 @@
             "src"
         ]
     },
-    "testFramework": "phpunit",
-    // Without this, mutants of the classes src/compat.php aliases never take effect.
-    "phpUnit": {
-        "customPath": "scripts/infection-phpunit.php"
-    }
+    "testFramework": "phpunit"
 }

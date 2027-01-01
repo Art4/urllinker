@@ -2,6 +2,42 @@
 
 ## From 2.x to 3.0
 
+### The legacy namespace `Youthweb\UrlLinker`
+
+3.0 removes the aliases. 2.x gave no notice, so search for the old names before you upgrade; you can already replace them on 2.2 or later.
+
+Do not rely on errors to find them all. `new` and static calls with an old name fail with a "class not found" error, and a parameter typed with an old name throws a `TypeError`. But `instanceof` just returns `false` and a `catch` just does not match, without any error.
+
+| Before | After |
+|---|---|
+| `Youthweb\UrlLinker\UrlLinker` | `Art4\UrlLinker\UrlLinker` |
+| `Youthweb\UrlLinker\UrlLinkerInterface` | `Art4\UrlLinker\UrlLinkerInterface` |
+| `Youthweb\UrlLinker\DomainStorage` | `Art4\UrlLinker\DomainStorage` |
+
+The Composer package name `youthweb/urllinker` does not change.
+
+Find the remaining uses:
+
+```sh
+grep -rn 'Youthweb\\UrlLinker' src
+```
+
+Replace them with the canonical namespace by hand, or with [Rector](https://getrector.com):
+
+```php
+use Rector\Config\RectorConfig;
+use Rector\Renaming\Rector\Name\RenameClassRector;
+
+return RectorConfig::configure()
+    ->withConfiguredRule(RenameClassRector::class, [
+        'Youthweb\\UrlLinker\\UrlLinker' => 'Art4\\UrlLinker\\UrlLinker',
+        'Youthweb\\UrlLinker\\UrlLinkerInterface' => 'Art4\\UrlLinker\\UrlLinkerInterface',
+        'Youthweb\\UrlLinker\\DomainStorage' => 'Art4\\UrlLinker\\DomainStorage',
+    ]);
+```
+
+Also check names written as strings, for example in the configuration of a service container.
+
 ### PHP 8.3 is required
 
 3.0 no longer supports PHP 8.2, which reached its end of life. Composer keeps installing 2.x on PHP 8.2.
@@ -33,37 +69,7 @@ Nothing breaks. 2.3 deprecates two things that the next major version removes.
 
 ### The legacy namespace `Youthweb\UrlLinker`
 
-The public classes live in the namespace `Art4\UrlLinker`. The old names are aliases that stay silent: they trigger no notice, so nothing warns you. They are removed in 3.0.
-
-| Before | After |
-|---|---|
-| `Youthweb\UrlLinker\UrlLinker` | `Art4\UrlLinker\UrlLinker` |
-| `Youthweb\UrlLinker\UrlLinkerInterface` | `Art4\UrlLinker\UrlLinkerInterface` |
-| `Youthweb\UrlLinker\DomainStorage` | `Art4\UrlLinker\DomainStorage` |
-
-The Composer package name `youthweb/urllinker` does not change.
-
-Find the remaining uses:
-
-```sh
-grep -rn 'Youthweb\\UrlLinker' src
-```
-
-Replace them with the canonical namespace by hand, or with [Rector](https://getrector.com):
-
-```php
-use Rector\Config\RectorConfig;
-use Rector\Renaming\Rector\Name\RenameClassRector;
-
-return RectorConfig::configure()
-    ->withConfiguredRule(RenameClassRector::class, [
-        'Youthweb\\UrlLinker\\UrlLinker' => 'Art4\\UrlLinker\\UrlLinker',
-        'Youthweb\\UrlLinker\\UrlLinkerInterface' => 'Art4\\UrlLinker\\UrlLinkerInterface',
-        'Youthweb\\UrlLinker\\DomainStorage' => 'Art4\\UrlLinker\\DomainStorage',
-    ]);
-```
-
-Instances report the canonical name: `get_class()` and `serialize()` return `Art4\UrlLinker\...` even for an object created through a legacy name.
+The old names are deprecated aliases that 3.0 removes, see [From 2.x to 3.0](#from-2x-to-30).
 
 ### The config option `cutUrlsAtEntities`
 

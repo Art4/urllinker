@@ -1,6 +1,6 @@
 # Namespace moved from Youthweb to Art4, kept alive via aliases
 
-Status: accepted
+Status: the aliases were removed in 3.0.0 ([issue #35](https://github.com/Art4/urllinker/issues/35)); `Art4\UrlLinker` stays the namespace
 
 Following the repository move from `youthweb/urllinker` to `Art4/urllinker`, the public namespace `Youthweb\UrlLinker` did not match the project's new home. We made `Art4\UrlLinker` the canonical namespace for all public classes (`UrlLinker`, `UrlLinkerInterface`, `DomainStorage`) and kept the legacy `Youthweb\UrlLinker` names working as `class_alias` aliases, registered eagerly by a composer `files` bootstrap in `src/compat.php`. This moves the identity forward without breaking existing consumers and without a major release.
 
@@ -14,7 +14,7 @@ Following the repository move from `youthweb/urllinker` to `Art4/urllinker`, the
 
 ## Consequences
 
-- New code uses `Art4\UrlLinker\...`; legacy `Youthweb\UrlLinker\...` names still resolve and are interchangeable for `instanceof`, type hints, and usage.
-- Because a `class_alias` shares one class entry, `get_class()` and `serialize()` report the canonical `Art4\UrlLinker\...` name even for instances constructed through the legacy names — a non-breaking behavioral nuance.
-- The legacy namespace is deprecated since 2.3.0 but deliberately silent: the CHANGELOG and `UPGRADE.md` announce it, no notice is triggered. It is removed in the next major ([issue #35](https://github.com/Art4/urllinker/issues/35)).
+- New code uses `Art4\UrlLinker\...`; until 3.0.0 the legacy `Youthweb\UrlLinker\...` names still resolved and were interchangeable for `instanceof`, type hints, and usage.
+- Because a `class_alias` shared one class entry, `get_class()` and `serialize()` reported the canonical `Art4\UrlLinker\...` name even for instances constructed through the legacy names — a non-breaking behavioral nuance.
+- The legacy namespace is deprecated since 2.3.0 but deliberately silent: the CHANGELOG and `UPGRADE.md` announce it, no notice is triggered. It was removed in 3.0.0 ([issue #35](https://github.com/Art4/urllinker/issues/35)).
 - The `composer` package name `youthweb/urllinker` is unchanged.
