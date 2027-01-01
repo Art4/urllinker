@@ -20,7 +20,7 @@ $ composer require youthweb/urllinker
 
 > Note: On 2025-07-17 the repository was moved from https://github.com/youthweb/urllinker to https://github.com/Art4/urllinker, but the packagist name was kept for convenience.
 
-The PHP namespace is `Art4\UrlLinker`. Upgrading from 2.x, see [UPGRADE.md](UPGRADE.md).
+The PHP namespace is `Art4\UrlLinker`. The legacy namespace `Youthweb\UrlLinker` was removed in 3.0; to upgrade from 2.x, see [UPGRADE.md](UPGRADE.md).
 
 ## Usage
 

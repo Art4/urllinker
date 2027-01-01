@@ -14,7 +14,7 @@ Following the repository move from `youthweb/urllinker` to `Art4/urllinker`, the
 
 ## Consequences
 
-- New code uses `Art4\UrlLinker\...`; legacy `Youthweb\UrlLinker\...` names still resolve and are interchangeable for `instanceof`, type hints, and usage.
-- Because a `class_alias` shares one class entry, `get_class()` and `serialize()` report the canonical `Art4\UrlLinker\...` name even for instances constructed through the legacy names — a non-breaking behavioral nuance.
+- New code uses `Art4\UrlLinker\...`; until 3.0.0 the legacy `Youthweb\UrlLinker\...` names still resolved and were interchangeable for `instanceof`, type hints, and usage.
+- Because a `class_alias` shared one class entry, `get_class()` and `serialize()` reported the canonical `Art4\UrlLinker\...` name even for instances constructed through the legacy names — a non-breaking behavioral nuance.
 - The legacy namespace is deprecated since 2.3.0 but deliberately silent: the CHANGELOG and `UPGRADE.md` announce it, no notice is triggered. It was removed in 3.0.0 ([issue #35](https://github.com/Art4/urllinker/issues/35)).
 - The `composer` package name `youthweb/urllinker` is unchanged.

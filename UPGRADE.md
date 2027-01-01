@@ -4,7 +4,9 @@
 
 ### The legacy namespace `Youthweb\UrlLinker`
 
-3.0 removes the aliases. Code that still uses an old name fails with a "class not found" error. 2.x gave no notice, so search for the old names before you upgrade; you can already replace them on 2.x.
+3.0 removes the aliases. 2.x gave no notice, so search for the old names before you upgrade; you can already replace them on 2.2 or later.
+
+Do not rely on errors to find them all. `new` and static calls with an old name fail with a "class not found" error, and a parameter typed with an old name throws a `TypeError`. But `instanceof` just returns `false` and a `catch` just does not match, without any error.
 
 | Before | After |
 |---|---|
