@@ -31,9 +31,6 @@
 		"rector/rector": "2.9.8"
 	},
 	"autoload": {
-		"files": [
-			"src/compat.php"
-		],
 		"psr-4": {
 			"Art4\\UrlLinker\\": "src"
 		}

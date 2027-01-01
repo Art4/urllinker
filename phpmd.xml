@@ -25,7 +25,7 @@
     <!-- DomainStorage::getValidTlds() is static by the BC promise; AddressScanner follows that design. -->
     <rule ref="rulesets/cleancode.xml/StaticAccess">
         <properties>
-            <property name="exceptions" value="Art4\UrlLinker\AddressScanner,Art4\UrlLinker\DomainStorage,Youthweb\UrlLinker\DomainStorage"/>
+            <property name="exceptions" value="Art4\UrlLinker\AddressScanner,Art4\UrlLinker\DomainStorage"/>
         </properties>
     </rule>
 

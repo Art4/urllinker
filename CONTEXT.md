@@ -39,12 +39,8 @@ HTML that is assumed to be both valid and safe. `linkUrlsInTrustedHtml()` passes
 _Avoid_: safe HTML, pre-sanitized HTML
 
 **Canonical namespace**:
-The `Art4\UrlLinker` namespace under which all public classes are defined. New code and documentation should use it; the legacy namespace is only kept for consumers who have not migrated yet.
+The `Art4\UrlLinker` namespace under which all public classes are defined. It replaced `Youthweb\UrlLinker`, whose aliases were removed in 3.0.0.
 _Avoid_: Youthweb namespace, new namespace
-
-**Legacy namespace**:
-The `Youthweb\UrlLinker` namespace kept working via class aliases for backward compatibility after the canonical namespace moved to `Art4\UrlLinker`. It is deprecated and emits no runtime notice; code reports the canonical name via `get_class()`.
-_Avoid_: old namespace, backward-compat namespace
 
 ## Releasing
 

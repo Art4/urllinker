@@ -13,7 +13,7 @@ PHPUnit runs with `requireCoverageMetadata` and `beStrictAboutCoverageMetadata`:
 
 - A unit test has exactly one `#[CoversClass]` and lists every other class it runs as `#[UsesClass]`.
 - An integration test is `#[Medium]`. It runs real collaborators, so PHPUnit does not ask it to name everything it runs; it keeps its `#[CoversClass]` or `#[CoversMethod]`.
-- A test has to run a line of what it says it covers: CI checks this with `--require-coverage-contribution`, which needs PHPUnit 13.2. A test that runs none, such as a check of the legacy aliases, is `#[CoversNothing]`.
+- A test has to run a line of what it says it covers: CI checks this with `--require-coverage-contribution`, which needs PHPUnit 13.2. A test that runs none, is `#[CoversNothing]`.
 
 ## Sizes
 
