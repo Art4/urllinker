@@ -52,6 +52,7 @@ final class UrlLinker implements UrlLinkerInterface
      *     validTlds?: array<string,bool>,
      *     skipAmbiguousTlds?: bool,
      *     ambiguousTlds?: array<string,bool>,
+     *     defaultScheme?: 'http'|'https',
      *     ...
      * } $options Configuration array
      */
@@ -66,6 +67,7 @@ final class UrlLinker implements UrlLinkerInterface
         $validTlds = $this->tldListOption($options, 'validTlds', DomainStorage::getValidTlds(...));
         $skipAmbiguousTlds = $this->boolOption($options, 'skipAmbiguousTlds');
         $ambiguousTlds = $this->tldListOption($options, 'ambiguousTlds', AddressScanner::getDefaultAmbiguousTlds(...));
+        $defaultScheme = $this->schemeOption($options, 'defaultScheme');
 
         $this->scanner = new AddressScanner(
             allowFtpAddresses: $allowFtpAddresses,
@@ -73,6 +75,7 @@ final class UrlLinker implements UrlLinkerInterface
             validTlds: $validTlds,
             skipAmbiguousTlds: $skipAmbiguousTlds,
             ambiguousTlds: $ambiguousTlds,
+            defaultScheme: $defaultScheme,
         );
     }
 
@@ -152,6 +155,26 @@ final class UrlLinker implements UrlLinkerInterface
         }
 
         return $tlds;
+    }
+
+    /**
+     * @param array<string,mixed> $options
+     *
+     * @return 'http'|'https'
+     */
+    private function schemeOption(array $options, string $name): string
+    {
+        if (! \array_key_exists($name, $options)) {
+            return 'http';
+        }
+
+        $value = $options[$name];
+
+        if ($value !== 'http' && $value !== 'https') {
+            throw new InvalidArgumentException(\sprintf('Option "%s" must be "http" or "https".', $name));
+        }
+
+        return $value;
     }
 
     public function linkUrlsAndEscapeHtml(string $text): string

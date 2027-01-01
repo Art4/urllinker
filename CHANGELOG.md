@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased](https://github.com/Art4/urllinker/compare/2.4.0...main)
 
+### Added
+
+- New config option `defaultScheme` to link addresses without a scheme with `https` instead of `http`, default `http`
+
 ### Changed
 
 - **BREAKING** `validTlds` and `ambiguousTlds` throw an `InvalidArgumentException` unless they map each TLD to a boolean
