@@ -323,6 +323,67 @@ final class AddressScannerTest extends TestCase
         ];
     }
 
+    /**
+     * @param ExpectedStream $expected
+     */
+    #[DataProvider('provideScansWithHttpsAsDefaultScheme')]
+    public function testScanPrependsTheDefaultSchemeOnlyToWebAddressesWithoutOne(string $text, array $expected): void
+    {
+        $scanner = $this->buildScanner(
+            skipAmbiguousTlds: false,
+            allowFtpAddresses: true,
+            allowUpperCaseUrlSchemes: true,
+            validTlds: [],
+            ambiguousTlds: [],
+            defaultScheme: 'https',
+        );
+
+        $this->assertTokenStream($scanner->scan($text, decodeCharacterReferences: false), $expected);
+    }
+
+    /**
+     * @return \Iterator<string, array{string, ExpectedStream}>
+     */
+    public static function provideScansWithHttpsAsDefaultScheme(): \Iterator
+    {
+        yield 'bare domain' => [
+            'example.com',
+            [['address', false, 'example.com', 'https://example.com', 'example.com']],
+        ];
+        yield 'port, path, query and fragment' => [
+            'example.com:8080/a?b=c#d',
+            [['address', false, 'example.com:8080/a?b=c#d', 'https://example.com:8080/a?b=c#d', 'example.com:8080/a']],
+        ];
+        yield 'username and path' => [
+            'user@example.com/a',
+            [['address', false, 'user@example.com/a', 'https://user@example.com/a', 'example.com/a']],
+        ];
+        yield 'ip address' => [
+            '192.168.0.1',
+            [['address', false, '192.168.0.1', 'https://192.168.0.1', '192.168.0.1']],
+        ];
+        yield 'explicit http is kept' => [
+            'http://example.com',
+            [['address', false, 'http://example.com', 'http://example.com', 'example.com']],
+        ];
+        yield 'explicit upper case http is kept' => [
+            'HTTP://example.com',
+            [['address', false, 'HTTP://example.com', 'HTTP://example.com', 'example.com']],
+        ];
+        yield 'explicit https is kept' => [
+            'https://example.com',
+            [['address', false, 'https://example.com', 'https://example.com', 'example.com']],
+        ];
+        yield 'explicit ftp is kept' => [
+            'ftp://example.com',
+            [['address', false, 'ftp://example.com', 'ftp://example.com', 'example.com']],
+        ];
+        yield 'email address gets no scheme' => [
+            'mail@example.com',
+            [['address', true, 'mail@example.com', 'mail@example.com', 'mail@example.com']],
+        ];
+    }
+
     public function testScanSuppressesBareAddressWithAmbiguousTld(): void
     {
         $scanner = $this->createScannerSkippingAmbiguousTlds();
@@ -554,8 +615,9 @@ final class AddressScannerTest extends TestCase
     /**
      * @param array<string,bool> $validTlds An empty array uses the real TLD list.
      * @param array<string,bool> $ambiguousTlds An empty array uses the default ambiguous TLDs.
+     * @param 'http'|'https' $defaultScheme
      */
-    private function buildScanner(bool $skipAmbiguousTlds, bool $allowFtpAddresses, bool $allowUpperCaseUrlSchemes, array $validTlds, array $ambiguousTlds): AddressScanner
+    private function buildScanner(bool $skipAmbiguousTlds, bool $allowFtpAddresses, bool $allowUpperCaseUrlSchemes, array $validTlds, array $ambiguousTlds, string $defaultScheme = 'http'): AddressScanner
     {
         return new AddressScanner(
             allowFtpAddresses: $allowFtpAddresses,
@@ -563,6 +625,7 @@ final class AddressScannerTest extends TestCase
             validTlds: $validTlds === [] ? DomainStorage::getValidTlds() : $validTlds,
             skipAmbiguousTlds: $skipAmbiguousTlds,
             ambiguousTlds: $ambiguousTlds === [] ? AddressScanner::getDefaultAmbiguousTlds() : $ambiguousTlds,
+            defaultScheme: $defaultScheme,
         );
     }
 

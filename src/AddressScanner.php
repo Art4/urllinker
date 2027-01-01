@@ -47,6 +47,7 @@ final readonly class AddressScanner
     /**
      * @param array<string,bool> $validTlds An array of valid TLDs mapping each TLD to true.
      * @param array<string,bool> $ambiguousTlds An array of ambiguous TLDs mapping each TLD to true.
+     * @param 'http'|'https' $defaultScheme The scheme of web addresses written without one.
      */
     public function __construct(
         private bool $allowFtpAddresses,
@@ -54,6 +55,7 @@ final readonly class AddressScanner
         private array $validTlds,
         private bool $skipAmbiguousTlds,
         private array $ambiguousTlds,
+        private string $defaultScheme,
     ) {}
 
     /**
@@ -188,8 +190,8 @@ final readonly class AddressScanner
             return new AddressToken(true, $url, $url, $url);
         }
 
-        // Prepend http:// if no scheme is specified
-        $completeUrl = $scheme !== '' ? $url : 'http://' . $url;
+        // Prepend the default scheme if no scheme is specified
+        $completeUrl = $scheme !== '' ? $url : $this->defaultScheme . '://' . $url;
 
         return new AddressToken(false, $url, $completeUrl, $linkText);
     }

@@ -72,6 +72,10 @@ $config = [
 
     // You can customize the built-in list of ambiguous Top Level Domains:
     'ambiguousTlds' => ['.zip' => true],
+
+    // The scheme for addresses written without one, e.g. "example.com",
+    // "http" or "https", default "http":
+    'defaultScheme' => 'https',
 ];
 
 $urlLinker = new Art4\UrlLinker\UrlLinker($config);
@@ -81,7 +85,8 @@ $urlLinker = new Art4\UrlLinker\UrlLinker($config);
 
 - Web addresses
   - Recognized URL schemes: "http" and "https"
-    - The `http://` prefix is optional.
+    - The scheme is optional. Addresses without one are linked with `http://`, or
+      with `https://` if `defaultScheme` is set to `https`.
     - Support for additional schemes, e.g. "ftp", can easily be added by
       setting `allowFtpAddresses` to `true`.
     - The scheme must be written in lower case. This requirement can be lifted

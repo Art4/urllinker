@@ -241,6 +241,53 @@ final class UrlLinkerTest extends TestCase
         );
     }
 
+    /**
+     * @param 'http'|'https' $scheme
+     */
+    #[DataProvider('provideDefaultSchemes')]
+    public function testSettingDefaultScheme(string $scheme): void
+    {
+        $urlLinker = new UrlLinker(['defaultScheme' => $scheme]);
+
+        $text = 'example.com and http://example.org';
+        $expected = '<a href="' . $scheme . '://example.com">example.com</a> and <a href="http://example.org">example.org</a>';
+
+        $this->assertSame($expected, $urlLinker->linkUrlsAndEscapeHtml($text));
+        $this->assertSame($expected, $urlLinker->linkUrlsInTrustedHtml($text));
+    }
+
+    /**
+     * @return \Iterator<string, array{'http'|'https'}>
+     */
+    public static function provideDefaultSchemes(): \Iterator
+    {
+        yield 'http' => ['http'];
+        yield 'https' => ['https'];
+    }
+
+    #[DataProvider('provideInvalidDefaultSchemes')]
+    public function testProvidingInvalidDefaultSchemeThrowsInvalidArgumentException(mixed $scheme): void
+    {
+        $this->expectExceptionObject(new InvalidArgumentException('Option "defaultScheme" must be "http" or "https".'));
+
+        // @phpstan-ignore argument.type (the wrong value is what is tested)
+        new UrlLinker(['defaultScheme' => $scheme]);
+    }
+
+    /**
+     * @return \Iterator<string, array{mixed}>
+     */
+    public static function provideInvalidDefaultSchemes(): \Iterator
+    {
+        yield 'with separator' => ['https://'];
+        yield 'upper case' => ['HTTPS'];
+        yield 'ftp' => ['ftp'];
+        yield 'script' => ['javascript'];
+        yield 'empty string' => [''];
+        yield 'boolean' => [true];
+        yield 'null' => [null];
+    }
+
     public function testFirstInvalidOptionInCheckOrderThrows(): void
     {
         $this->expectExceptionObject(new InvalidArgumentException('Option "allowFtpAddresses" must be of type "boolean", "string" given.'));
